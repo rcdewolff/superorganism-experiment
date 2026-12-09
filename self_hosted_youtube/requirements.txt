@@ -1,2 +1,10 @@
+# Simple HTML page for video
 fastapi
 uvicorn
+
+# SporeStack python API
+sporestack
+sporestack[cli]
+
+# Reading system CPU and bandwith
+psutil
