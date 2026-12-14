@@ -12,7 +12,7 @@ cd self_hosted_youtube
 pip install -r requirements.txt # Additional requirements for this experiment
 ```
 
-On Windows, need to set `HOME` variable, in powershell (open new terminal after):
+On Windows, need to set `HOME` variable, in powershell (maybe need to run as administrator), fully restart VSCode and open new terminal after (if using VSCode):
 
 ```powershell
 setx HOME $env:USERPROFILE

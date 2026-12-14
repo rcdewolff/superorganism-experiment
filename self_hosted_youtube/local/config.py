@@ -8,11 +8,11 @@ SSH_KEY_PATH = Path.home() / ".sporestack" / "sshkey" / TOKEN_NAME / "id_ed25519
 # Sporestack server details
 # For more details:
 # `sporestack server flavors` `sporestack server operating_systems` `sporestack server regions`
-PROVIDER = "vultr"
-REGION = "ams"
-FLAVOR = "vc2-1c-1gb"
-OPERATING_SYSTEM = "debian-12"
-DAYS = 2
+PROVIDER = "digitalocean"
+REGION = "ams3"
+FLAVOR = "vps-1vcpu-1gb"
+OPERATING_SYSTEM = "debian-13"
+DAYS = 1
 
 # Scripts and files to run on Sporestack server
 VIDEO = "Wildebeest_ The Great Migration & Survival _ African Wildlife Documentary.mp4" # video file name (lives in /self_hosted_youtube/remote/)
