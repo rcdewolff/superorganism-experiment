@@ -31,7 +31,7 @@ def server():
     """Return server info on live server called HOSTNAME, or exit with the reason there is none."""
     server_info = lookup()
     if server_info is None:
-        sys.exit(f"No server called {HOSTNAME}: run `python vps.py launch` first.")
+        sys.exit(f"No server called {HOSTNAME}: run `python commands.py launch` first.")
     if server_info["deleted_at"]:
         sys.exit(f"{HOSTNAME} was deleted (by {server_info['deleted_by']}). Launch a new one if needed.")
     if server_info["ipv4"] in ("", "0.0.0.0"):

@@ -1,11 +1,3 @@
-"""Runs on the LAPTOP. Streams the video repeatedly and appends results to runs.csv.
-
-Paced like a real player (0 viewers = idle baseline):
-    python stream.py http://SERVER_IP/video --viewers 0 1 5 10 20 --repeats 5
-
-As fast as the network allows:
-    python stream.py http://SERVER_IP/video --viewers 1 --repeats 5 --fast
-"""
 import argparse
 import csv
 import os
@@ -17,8 +9,8 @@ from urllib.parse import urljoin
 
 import requests
 
-CHUNK_SECONDS = 2    # fetch the video in pieces of 2 seconds
-BUFFER_SECONDS = 10  # stay at most 10 seconds ahead of playback
+CHUNK_SECONDS = 2
+BUFFER_SECONDS = 10
 
 FIELDS = ["run", "start", "end", "mode", "viewers", "bytes", "startup_s", "stall_s", "errors"]
 

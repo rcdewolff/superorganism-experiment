@@ -1,29 +1,3 @@
-"""Rent, set up and remove the server for the video PoC. Runs on your LAPTOP.
-
-All SporeStack calls go through the official `sporestack` CLI. This script adds
-only what the CLI does not do: uploading, installing, checking and fetching results.
-
-One-time setup:
-    pipx install 'sporestack[cli]'     (or: pip install 'sporestack[cli]' in your venv)
-    sporestack token import primary --key YOUR_TOKEN     (or: sporestack token create)
-
-Usual order:
-    python vps.py launch     rent the server set below (shows the price, asks to confirm)
-    python vps.py deploy     upload FILES, install, start the web server and monitor
-    python vps.py check      are both running, is the video served, do the clocks agree?
-    ...run stream.py...
-    python vps.py fetch      download the server's CSV files
-    python vps.py delete     fetch once more, then delete the server
-    python vps.py ssh [CMD]  a shell on the server, or one command, for example:
-                             python vps.py ssh systemctl stop poc-web poc-monitor
-
-Everything else, straight from the CLI (in a terminal: piping `server info` or
-`server launch` makes sporestack 16.0.0 run out of memory):
-    sporestack token balance
-    sporestack server flavors --provider vultr     (also: regions, operating-systems)
-    sporestack server info --hostname video-poc
-    sporestack server topup --hostname video-poc --days 3
-"""
 import argparse
 import os
 import subprocess
@@ -114,7 +88,6 @@ def cmd_launch(args):
         sys.exit(launched.returncode)  # the CLI has already said why
 
     print("Server launch successfull.")
-    print("Next: python vps.py deploy")
 
 
 def cmd_deploy(args):
@@ -122,7 +95,7 @@ def cmd_deploy(args):
     # Check if required files exist locally.
     missing = [f for f in FILES if not Path("remote", f).exists()]
     if missing:
-        sys.exit(f"Missing next to vps.py: {', '.join(missing)}")
+        sys.exit(f"Missing from remote/ folder: {', '.join(missing)}")
 
     live_server_info = server()
 
@@ -212,7 +185,7 @@ def cmd_delete(args):
 
 
 COMMANDS = {
-    "launch": (cmd_launch, "rent the server set at the top of vps.py"),
+    "launch": (cmd_launch, "rent the server set in local/config.py"),
     "deploy": (cmd_deploy, "upload changed files, install, (re)start web server and monitor"),
     "check": (cmd_check, "check the services, the video and the clocks"),
     "fetch": (cmd_fetch, "download the server's CSV files"),
@@ -223,7 +196,7 @@ COMMANDS = {
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Manage the video server. See the top of vps.py for the sporestack CLI commands that cover the rest.")
+        description="Manage the video server.")
     commands = parser.add_subparsers(dest="command_name", required=True, metavar="command")
     for name, (func, help_text) in COMMANDS.items():
         commands.add_parser(name, help=help_text).set_defaults(func=func)
