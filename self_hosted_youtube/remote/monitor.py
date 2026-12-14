@@ -11,8 +11,8 @@ def read_sent_bytes() -> dict[str, dict[str, int]]:
     return {nic: snet._asdict() for nic, snet in sent_bytes.items()}
 
 new_file = not os.path.exists("server.csv")
-with open("server.csv", "a", newline="") as f:
-    out = csv.writer(f)
+with open("server.csv", "a", newline="") as file:
+    out = csv.writer(file)
     if new_file:
         out.writerow(CSV_FIELDS)
 
@@ -25,5 +25,5 @@ with open("server.csv", "a", newline="") as f:
             round(now, 3), psutil.cpu_count(), cpu._asdict(),
             sent_bytes, round(now - last_time, 4),
         ])
-        f.flush()
+        file.flush()
         last_time = now

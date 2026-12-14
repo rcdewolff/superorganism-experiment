@@ -8,3 +8,6 @@ sporestack[cli]
 
 # Reading system CPU and bandwith
 psutil
+
+# Running experiment
+requests
