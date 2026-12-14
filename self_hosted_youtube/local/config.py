@@ -19,6 +19,6 @@ VIDEO = "Wildebeest_ The Great Migration & Survival _ African Wildlife Documenta
 FILES = ["serve_video.py", "monitor.py", VIDEO] # all file names (live in /self_hosted_youtube/remote/)
 REMOTE_DIR = "/root/poc" # Remote dir to store files in (also where services will run)
 SERVICES = {
-    "poc-web": "venv/bin/uvicorn serve_video:app --host 0.0.0.0 --port 80 --no-access-log",
-    "poc-monitor": "venv/bin/python monitor.py",
+    "poc-web": ".venv/bin/uvicorn serve_video:app --host 0.0.0.0 --port 80 --no-access-log",
+    "poc-monitor": ".venv/bin/python monitor.py",
 } # Services to run (from REMOTE_DIR) on server, with commands to run them

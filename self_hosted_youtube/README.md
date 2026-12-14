@@ -42,9 +42,11 @@ python commands.py deploy
 Run experiment. Either repeatedly watch video manually at `http://VPS_IP:80` or run experiments:
 
 ```bash
-python stream.py http://VPS_IP:80/video --viewers 1 --repeats 5 --fast # 1 viewer, as fast as allowed by network
-python stream.py http://VPS_IP:80/video --viewers 0 1 5 10 20 --repeats 5 # Multiple viewer test
+python local/run_experiment.py http://VPS_IP/video --viewers 1 --repeats 5 --fast # 1 viewer, as fast as allowed by network
+python local/run_experiment.py http://VPS_IP/video --viewers 0 1 5 10 20 --repeats 5 # Multiple viewer test
 ```
+
+**Important note**: Keep an eye on bandwidth usage. VPS servers have a monthly total bandwidth quota, above experiments produce order of magnitude 10s of GBs of bandwith. Monthly limit is usually single TB. Slightly scaled up experiment will reach this. TODO: Service which reads total used bandwidth and automatically stops services/closes firewall when at 95% bandwidth? Or perhaps serves some minimal HTML page, saying: nearly out of bandwidth.
 
 Fetch .csv files from server:
 

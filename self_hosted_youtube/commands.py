@@ -7,8 +7,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from self_hosted_youtube.local.config import HOSTNAME, TOKEN_NAME, SSH_KEY_PATH, PROVIDER, REGION, FLAVOR, OPERATING_SYSTEM, DAYS, VIDEO, FILES, REMOTE_DIR, SERVICES
-from self_hosted_youtube.local.sporestack_utils import sporestack, lookup, server, ssh_options, ssh, scp, sha256
+from local.config import HOSTNAME, TOKEN_NAME, SSH_KEY_PATH, PROVIDER, REGION, FLAVOR, OPERATING_SYSTEM, DAYS, VIDEO, FILES, REMOTE_DIR, SERVICES
+from local.sporestack_utils import sporestack, lookup, server, ssh_options, ssh, scp, sha256
 
 
 def setup_services(name, command):
@@ -106,6 +106,8 @@ def cmd_deploy(args):
                                f"root@{live_server_info['ipv4']}", "true"], capture_output=True)
         if test.returncode == 0:
             break
+        else:
+            print(f"Return code: {test.returncode}. stderr: {test.stderr}. stdout: {test.stdout}")
         time.sleep(10)
     else:
         sys.exit("SSH did not answer within 5 minutes.")
@@ -113,14 +115,14 @@ def cmd_deploy(args):
     # Check whether necessary files exist remotely, if not the same as local reupload from local to remote.
     remote = ssh(live_server_info, f"mkdir -p {REMOTE_DIR} && cd {REMOTE_DIR} && sha256sum {' '.join(FILES)} 2> /dev/null", capture=True, check=False)
     remote_hashes = {name: digest for digest, name in (line.split() for line in remote.splitlines())}
-    changed = [f for f in FILES if remote_hashes.get(f) != sha256(Path("remote", f))]
+    changed = ["remote/" + f for f in FILES if remote_hashes.get(f) != sha256(Path("remote", f))]
     if changed:
         print("Uploading", ", ".join(changed))
         scp(live_server_info, *changed, f"root@{live_server_info['ipv4']}:{REMOTE_DIR}/")
 
     # Run setup script (install packages, setup venv, setup services, setup firewall)
     print("Installing and (re)starting.")
-    ssh(live_server_info, "bash -s", input=SETUP)
+    subprocess.run(["ssh", *ssh_options(live_server_info), f"root@{live_server_info['ipv4']}", "bash -s"], input=SETUP.encode(), check=True)
     cmd_check(args, live_server_info)
 
 
@@ -148,7 +150,7 @@ def cmd_check(args, live_server_info=None):
         sys.exit(f"Video: cannot connect to {url}")
 
     # On connection, check if local and remote video are same size.    
-    if status == 200 and size == Path(VIDEO).stat().st_size:
+    if status == 200 and size == Path("remote", VIDEO).stat().st_size:
         print(f"Video: OK. Watch it at http://{live_server_info['ipv4']}/")
     else:
         print(f"Video: PROBLEM (HTTP {status}, {size} bytes; local file is {Path(VIDEO).stat().st_size} bytes)")
@@ -172,7 +174,7 @@ def cmd_delete(args):
     live_server_info = server()
     print("Fetching the CSV files first...")
     try:
-        cmd_fetch(argparse.Namespace(to="."), live_server_info)
+        cmd_fetch(argparse.Namespace(to="./results_all"), live_server_info)
     except subprocess.CalledProcessError:
         print("Could not fetch them.")
     answer = input(f"Delete {HOSTNAME} ({live_server_info['machine_id']})? This cannot be undone. "

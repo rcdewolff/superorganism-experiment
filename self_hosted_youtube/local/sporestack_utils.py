@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from config import HOSTNAME, TOKEN_NAME, SSH_KEY_PATH
+from local.config import HOSTNAME, TOKEN_NAME, SSH_KEY_PATH
 
 
 def sporestack(*args, capture=False):
