@@ -11,3 +11,6 @@ psutil
 
 # Running experiment
 requests
+
+# Data analysis and graphing
+matplotlib

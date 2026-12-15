@@ -3,3 +3,6 @@ server.csv
 server.json
 marks.csv
 runs.csv
+
+data_analysis/*
+!data_analysis/data_analysis.py
